@@ -125,19 +125,28 @@ ORDER BY m.customer_email
 ON CONFLICT (customer_email) DO NOTHING;
 
 -- 9. Продавцы.
--- Продавец связан с магазином через store_email, а не через повторяющееся store_name.
+-- Продавец связан с магазином через store_email.
+-- Отсутствующие почтовые индексы сохраняются как NULL.
 INSERT INTO dim_seller (
-    seller_first_name, seller_last_name, seller_email, store_id, country_id
+    seller_first_name,
+    seller_last_name,
+    seller_email,
+    store_id,
+    country_id,
+    seller_postal_code
 )
 SELECT DISTINCT ON (m.seller_email)
        m.seller_first_name,
        m.seller_last_name,
        m.seller_email,
        st.store_id,
-       co.country_id
+       co.country_id,
+       NULLIF(BTRIM(m.seller_postal_code), '')
 FROM mock_data m
-JOIN dim_store st ON st.store_email = m.store_email
-JOIN dim_country co ON co.country_name = m.seller_country
+JOIN dim_store st
+  ON st.store_email = m.store_email
+JOIN dim_country co
+  ON co.country_name = BTRIM(m.seller_country)
 ORDER BY m.seller_email
 ON CONFLICT (seller_email) DO NOTHING;
 

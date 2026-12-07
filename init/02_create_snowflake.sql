@@ -81,12 +81,13 @@ CREATE TABLE IF NOT EXISTS dim_customer (
 );
 
 CREATE TABLE IF NOT EXISTS dim_seller (
-    seller_id         SERIAL PRIMARY KEY,
-    seller_first_name VARCHAR(100) NOT NULL,
-    seller_last_name  VARCHAR(100) NOT NULL,
-    seller_email      VARCHAR(255) NOT NULL UNIQUE,
-    store_id          INT NOT NULL REFERENCES dim_store(store_id),
-    country_id        INT NOT NULL REFERENCES dim_country(country_id)
+    seller_id          SERIAL PRIMARY KEY,
+    seller_first_name  VARCHAR(100) NOT NULL,
+    seller_last_name   VARCHAR(100) NOT NULL,
+    seller_email       VARCHAR(255) NOT NULL UNIQUE,
+    store_id           INT NOT NULL REFERENCES dim_store(store_id),
+    country_id         INT NOT NULL REFERENCES dim_country(country_id),
+    seller_postal_code VARCHAR(50)
 );
 
 -- -------------------------
